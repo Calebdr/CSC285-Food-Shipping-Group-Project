@@ -1,41 +1,23 @@
+public class ShipmentNotificationHandler implements Subscriber {
+    private static final int LOW_STOCK = 10;
 
-public class ShipmentNotifHandler {
+     @Override
+     public void onStockAvailable(String item, int requested, String zone){
+         System.out.println("Your order has been processed and "+ requested + item+
+                 " is on its way from "+ zone + ". ");;
+     }
 
-    private Storage storage;
-
-    public Shipping(Storage storage) {
-        this.storage = storage;
+    @Override
+    public void onOutOfStock(String item, int requested,int remaining, String zone){
+        System.out.println("Your order for "+ item +" could not be fulfilled due to either" +
+                "being either low or completely out of stock.  ");
     }
 
-    //Receive and process an order
-    public void sendOrder(String companyName, OrderItem[] order) {
-
-        System.out.println(
-            " SHIPPING ORDER FOR " + companyName + " ====="
-        );
-
-        if (order == null) {
-            System.out.println("This order is empty.");
-            return;
+    @Override
+    public void onLowStock(String item, int remaining, String zone) {
+        if(remaining <= LOW_STOCK && remaining>0){
+            System.out.println("Your item "+item+" is currently running low in stock ("+remaining+")" +
+                    "your item is likely going to remain completely unavailable until stock is replenished.");
         }
-
-        System.out.println("Receiving order from " + companyName);
-
-        //send order storage
-        storage.receiveOrderList(order);
-
-        System.out.println(
-            "Finished processing order for " + companyName
-        );
     }
-
-
-        //Your order is on the way!
-
-        /*Your items are low in stock and may not be available for a short period of time. Do not
-          worry though, they will be back in full stock soon. */
-
-        /*Your items are currently unavailable. As soon as they are available again you will receive
-          a notification letting you know that your shipment is on its way.         */
-
 }
