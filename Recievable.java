@@ -1,5 +1,5 @@
 
-public class Receiver implements Subscriber {
+public class Receiveable implements Subscriber {
 
     private static final int LOW_STOCK = 10;
 
