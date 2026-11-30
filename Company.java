@@ -1,7 +1,88 @@
+
 public class Company {
+
+    private Storage storage;
+    private Receiveable receiveable;
+    private Shipping shipping;
+
+    public Company() {
+
+        //create receiveable
+        receiveable = new Receiveable();
+
+        //create storage and connect receiveable
+        storage = new Storage(20, receiveable);
+
+        //create shipping system
+        shipping = new Shipping(storage);
+    }
+
+    //setup inventory
+    public void setupInventory() {
+
+        System.out.println("===== INITIALIZING STORAGE =====");
+
+        //Room
+        storage.stockItem("Buns", 100, Storage.ROOM);
+        storage.stockItem("Fries", 50, Storage.ROOM);
+        storage.stockItem("Napkins", 200, Storage.ROOM);
+
+        //Cold 
+        storage.stockItem("Beef", 40, Storage.COLD);
+        storage.stockItem("Chicken", 20, Storage.COLD);
+        storage.stockItem("Cheese", 15, Storage.COLD);
+    }
+
+    //McDonald's Order Template
+    public OrderItem[] mcdonaldsOrder() {
+
+        return new OrderItem[] {
+            new OrderItem("Buns", 20, Storage.ROOM),
+            new OrderItem("Beef", 10, Storage.COLD)
+        };
+    }
+
+    //BK Order Template
+    public OrderItem[] burgerKingOrder() {
+
+        return new OrderItem[] {
+            new OrderItem("Chicken", 30, Storage.COLD),
+            new OrderItem("Buns", 10, Storage.ROOM)
+        };
+    }
+
+    //Wendy's Order Template
+    public OrderItem[] wendysOrder() {
+
+        return new OrderItem[] {
+            new OrderItem("Cheese", 10, Storage.COLD),
+            new OrderItem("Fries", 45, Storage.ROOM)
+        };
+    }
+
+    // Send orders through shipping
+    public void processOrders() {
+
+        System.out.println(SHIPPING CATALOG);
+
+        shipping.sendOrder("McDonald's", mcdonaldsOrder());
+
+        shipping.sendOrder("Burger King", burgerKingOrder());
+
+        shipping.sendOrder("Wendy's", wendysOrder());
+    }
 
     public static void main(String[] args) {
 
+        Company company = new Company();
+
+        company.setupInventory();
+
+        company.processOrders();
+    }
+
+
+ public static void main(String[] args) {
         //Orders
         //Order order = new Order(new mcdonaldsOrder()); Have preset company orders?
         //order
