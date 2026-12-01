@@ -1,8 +1,6 @@
-import java.util.concurrent.Flow;
-
 public class Storage {
     public static final String COLD = "AC Storage";
-    public static final String ROOM= "Room Temperature";
+    public static final String ROOM = "Room Temperature";
 
     private final Cold coldStorage;
     private final Room roomStorage;
@@ -11,7 +9,7 @@ public class Storage {
     public Storage(int capacity, Subscriber Subscriber){
         this.coldStorage = new Cold(capacity);
         this.roomStorage = new Room(capacity);
-        this.subscriber = subrcriber;
+        this.subscriber = new Subscriber(); // Fixed a typo - Bryson Stroope
     }
     public void stockItem(String item, int quantity, String zone){
         if (COLD.equalsIgnoreCase(zone)){
@@ -64,15 +62,15 @@ public class Storage {
             subscriber.onOutOfStock(item,requested, 0, order.getZone());
             return;
         }
-        int avaliable = getStock(item,zone);
+        int available = getStock(item,zone); // Fixed some typos screwing with the code - Bryson Stroope
 
-        if (avaliable >= requested){
+        if (available >= requested){
             setStock(item, available - requested, zone);
             subscriber.onStockAvailable(item, requested,zone);
 
         }
         else {
-            subscriber.onOutofStock(item, requested, avaliable,zone);
+            subscriber.onOutofStock(item, requested, available, zone);
         }
     }
 
