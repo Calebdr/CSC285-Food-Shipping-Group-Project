@@ -63,7 +63,7 @@ public class Company {
     // Send orders through shipping
     public void processOrders() {
 
-        System.out.println(SHIPPING CATALOG);
+        System.out.println("SHIPPING CATALOG");
 
         shipping.sendOrder("McDonald's", mcdonaldsOrder());
 
@@ -82,17 +82,7 @@ public class Company {
     }
 
 
- public static void main(String[] args) {
-        //Orders
-        //Order order = new Order(new mcdonaldsOrder()); Have preset company orders?
-        //order
-        //order.SendOrder();
 
-        //Notification
-
-        //InventoryState
-
-    }
 
 }
 

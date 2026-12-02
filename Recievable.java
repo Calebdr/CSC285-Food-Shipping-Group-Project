@@ -29,4 +29,11 @@ public class Receiveable implements Subscriber {
             ", Available: " + available + "."
         );
     }
+    @Override
+    public void onLowStock(String item, int remaining, String zone){
+        System.out.println(
+                "[LOW ON STOCK] Restock is required to fulfill this order for" +item
+                +". Only " +remaining + " Remains in stock. "
+        );
+    }
 }

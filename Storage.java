@@ -6,10 +6,10 @@ public class Storage {
     private final Room roomStorage;
     private final Subscriber subscriber;
 
-    public Storage(int capacity, Subscriber Subscriber){
+    public Storage(int capacity, Subscriber subscriber){
         this.coldStorage = new Cold(capacity);
         this.roomStorage = new Room(capacity);
-        this.subscriber = new Subscriber(); // Fixed a typo - Bryson Stroope
+        this.subscriber = subscriber; // Fixed a typo - Bryson Stroope
     }
     public void stockItem(String item, int quantity, String zone){
         if (COLD.equalsIgnoreCase(zone)){
@@ -70,9 +70,20 @@ public class Storage {
 
         }
         else {
-            subscriber.onOutofStock(item, requested, available, zone);
+            subscriber.onOutOfStock(item, requested, available, zone);
         }
     }
+    public class Shipping{
+        private final Storage storage;
 
+        public Shipping(Storage storage){
+            this.storage = storage;
+        }
+
+        public void sendOrder(String restaurant,OrderItem[] order) {
+            System.out.println("\nOrder for " +restaurant + ";");
+            storage.receiveOrderList(order);
+        }
+    }
 
 }

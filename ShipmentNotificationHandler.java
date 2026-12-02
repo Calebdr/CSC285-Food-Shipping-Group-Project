@@ -4,7 +4,7 @@ public class ShipmentNotificationHandler implements Subscriber {
      @Override
      public void onStockAvailable(String item, int requested, String zone){
          System.out.println("Your order has been processed and "+ requested + item+
-                 " is on its way from "+ zone + ". ");;
+                 " is on its way from "+ zone + ". ");
      }
 
     @Override
