@@ -2,16 +2,16 @@
 public class Company {
 
     private Storage storage;
-    private Receiveable receiveable;
+    private ShipmentNotificationHandler notification;
     private Shipping shipping;
 
     public Company() {
 
-        //create receiveable
-        receiveable = new Receiveable();
+        //create notification
+         ShipmentNotificationHandler notification = new ShipmentNotificationHandler();
 
-        //create storage and connect receiveable
-        storage = new Storage(20, receiveable);
+        //create storage and connect notifcation
+        storage = new Storage(20, notification);
 
         //create shipping system
         shipping = new Shipping(storage);

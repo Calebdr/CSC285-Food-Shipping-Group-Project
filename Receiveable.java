@@ -1,10 +1,10 @@
 
-public class Receiveable implements Subscriber {
+public class Receiveable {
 
     private static final int LOW_STOCK = 10;
 
     //Goodordernotif
-    @Override
+
     public void onStockAvailable(
         String item, int requested, String zone) {
 
@@ -19,7 +19,7 @@ public class Receiveable implements Subscriber {
     }
 
     //Bad order notif
-    @Override
+
     public void onOutOfStock(
         String item, int requested, int available, String zone) {
 
@@ -29,11 +29,6 @@ public class Receiveable implements Subscriber {
             ", Available: " + available + "."
         );
     }
-    @Override
-    public void onLowStock(String item, int remaining, String zone){
-        System.out.println(
-                "[LOW ON STOCK] Note to Managers, restock is required for " +item
-                +". Only " +remaining + " Remains in stock. "
-        );
-    }
+
+
 }
