@@ -65,25 +65,17 @@ public class Storage {
         int available = getStock(item,zone); // Fixed some typos screwing with the code - Bryson Stroope
 
         if (available >= requested){
+            int remaining = available - requested;
             setStock(item, available - requested, zone);
             subscriber.onStockAvailable(item, requested,zone);
-
+            if (remaining > 0 & remaining <= 5){
+                subscriber.onLowStock(item, remaining,zone);
+            }
         }
         else {
             subscriber.onOutOfStock(item, requested, available, zone);
         }
     }
-    public class Shipping{
-        private final Storage storage;
 
-        public Shipping(Storage storage){
-            this.storage = storage;
-        }
-
-        public void sendOrder(String restaurant,OrderItem[] order) {
-            System.out.println("\nOrder for " +restaurant + ";");
-            storage.receiveOrderList(order);
-        }
-    }
 
 }
