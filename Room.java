@@ -30,7 +30,7 @@ public class Room {
             quantities[count] =quantity;
             count++;
         } else {
-            System.out.println("AC Storage is full.");
+            System.out.println("Room Storage is full.");
         }
     }
 
